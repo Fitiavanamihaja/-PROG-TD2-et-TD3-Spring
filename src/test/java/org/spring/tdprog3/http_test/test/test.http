@@ -1,0 +1,31 @@
+### GET Welcome
+GET http://localhost:8080/welcome?name=John
+
+### POST Students
+POST http://localhost:8080/students
+Content-Type: application/json
+
+[
+  {
+    "reference": "STD24224",
+    "firstName": "Mickael",
+    "lastName": "Miha",
+    "age": 20
+  },
+  {
+    "reference": "STD24000",
+    "firstName": "Reko",
+    "lastName": "Lita",
+    "age": 20
+  },
+  {
+    "reference": "STD24233",
+    "firstName": "Basta-Lion",
+    "lastName": "Tribal",
+    "age": 50
+  }
+]
+
+### GET Students
+GET http://localhost:8080/students
+Accept: application/json
