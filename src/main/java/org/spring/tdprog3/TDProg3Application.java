@@ -4,10 +4,9 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class TDProg3Application {
+public class Tdprog3Application {
 
     public static void main(String[] args) {
-        SpringApplication.run(TDProg3Application.class, args);
+        SpringApplication.run(Tdprog3Application.class, args);
     }
-
 }

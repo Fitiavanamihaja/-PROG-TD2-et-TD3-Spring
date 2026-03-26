@@ -8,27 +8,25 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
+@RequestMapping("/students")
 public class StudentController {
-private final StudentService studentService;
+
+    private final StudentService studentService;
 
     public StudentController(StudentService studentService) {
         this.studentService = studentService;
     }
-    @PostMapping("/students")
+
+    @PostMapping
     public ResponseEntity<List<StudentEntity>> addStudents(@RequestBody List<StudentEntity> students) {
-        List<StudentEntity> studs = studentService.addStudents(students);
-        return ResponseEntity.ok(studs);
+        return ResponseEntity.status(201).body(studentService.addStudents(students));
     }
 
-    @GetMapping("/students")
-    public ResponseEntity<String> getStudents(@RequestHeader("Accept") String accept) {
-        if (accept.trim().equals("text/plain")) {
-            List<String> studsName = studentService.getStudents();
-            return ResponseEntity.ok(studsName.toString());
-        } else {
-            return ResponseEntity.badRequest().body("Format non ");
+    @GetMapping
+    public ResponseEntity<?> getStudents(@RequestHeader(value = "Accept", required = false) String accept) {
+        if (accept != null && accept.trim().equals("text/plain")) {
+            return ResponseEntity.ok(String.join(", ", studentService.getStudents()));
         }
-
+        return ResponseEntity.ok(studentService.addStudents(List.of()));
     }
-
 }
